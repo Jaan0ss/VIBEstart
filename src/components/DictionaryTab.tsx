@@ -1,4 +1,5 @@
 import { useMemo, useState } from 'react';
+import { motion } from 'framer-motion';
 import { ArrowUpRight, Search, X } from 'lucide-react';
 import { GLOSSARY_TERMS, TERM_CATEGORIES, TermCategory } from '../data/terms';
 
@@ -58,7 +59,7 @@ export function DictionaryTab() {
           Dicionário Descomplicado
         </h1>
         <p className="mt-3 text-base leading-[1.7] text-slate-600 dark:text-slate-300 max-w-[65ch]">
-          Todos os termos técnicos que aparecem no guia, traduzidos com explicações curtas, analogias do dia a dia e links externos confiáveis em português.
+          Explicações curtas e analogias do dia a dia para cada termo usado no guia.
         </p>
       </section>
 
@@ -93,7 +94,7 @@ export function DictionaryTab() {
           <div
             role="group"
             aria-label="Filtrar termos por categoria"
-            className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800"
+            className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800"
           >
             {(['Todos', ...TERM_CATEGORIES] as const).map((category) => {
               const isActive = selectedCategory === category;
@@ -102,15 +103,24 @@ export function DictionaryTab() {
                   key={category}
                   type="button"
                   onClick={() => setSelectedCategory(category)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     isActive
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 shadow-sm'
+                      ? 'text-slate-900 dark:text-slate-50'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-50'
                   }`}
                 >
-                  {category}{' '}
-                  <span className="tabular-nums opacity-65">
-                    {categoryCounts[category]}
+                  {isActive && (
+                    <motion.span
+                      layoutId="dict-cat-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-lg bg-white dark:bg-slate-900 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">
+                    {category}{' '}
+                    <span className="tabular-nums opacity-65">
+                      {categoryCounts[category]}
+                    </span>
                   </span>
                 </button>
               );

@@ -9,14 +9,10 @@ export interface GuideStep {
 export interface ToolOption {
   name: string;
   idealFor: string;
+  projectTypes: string;
+  accessNote: string;
   description: string;
   url: string;
-}
-
-export interface ChecklistItem {
-  id: string;
-  label: string;
-  hint: string;
 }
 
 export const GUIDE_INTRO = {
@@ -24,7 +20,7 @@ export const GUIDE_INTRO = {
   title: 'Crie seu primeiro aplicativo conversando com a inteligência artificial',
   paragraphs: [
     'Você não precisa decorar comandos complicados nem passar anos estudando para tirar uma ideia do papel. No Vibe Coding, o seu papel principal é saber explicar o que você deseja resolver, testar o resultado com olhar crítico e pedir ajustes passo a passo.',
-    'A inteligência artificial lê cada frase que você escreve em unidades chamadas tokens e transforma seu pedido em páginas reais feitas com HTML, CSS e JavaScript. Se quiser entender qualquer palavra com pontilhado abaixo, basta passar o mouse para ler uma explicação rápida — ou clicar para abrir um guia completo fora daqui.',
+    'A inteligência artificial lê cada frase que você escreve em unidades chamadas tokens e transforma seu pedido em páginas reais feitas com HTML, CSS e JavaScript.',
   ],
 };
 
@@ -74,58 +70,38 @@ export const GUIDE_STEPS: GuideStep[] = [
 export const TOOL_OPTIONS: ToolOption[] = [
   {
     name: 'Google AI Studio',
-    idealFor: 'Testar ideias rápido direto no navegador',
+    idealFor: 'Testar ideias rápido no navegador',
+    projectTypes: 'Calculadoras, listas, organizadores pessoais, guias interativos e apps de uma tela.',
+    accessNote: 'Gratuita no navegador',
     description:
-      'Permite descrever um aplicativo em português, ver a tela montada em poucos instantes e iterar conversando com a IA sem instalar programas no computador.',
+      'Descreva seu aplicativo em português, veja a tela funcionando em poucos instantes e faça ajustes conversando com a IA sem instalar nada.',
     url: 'https://aistudio.google.com/',
   },
   {
     name: 'Lovable',
     idealFor: 'Visual caprichado com pouco esforço',
+    projectTypes: 'Páginas de apresentação, portfólios, catálogos simples e painéis com foco em aparência.',
+    accessNote: 'Plano gratuito limitado',
     description:
-      'Muito procurada por iniciantes que desejam criar sites e painéis elegantes rapidamente usando prompts curtos e ajustes visuais.',
+      'Indicada quando o visual pronto pesa mais no projeto e você quer editar detalhes de layout com pedidos curtos.',
     url: 'https://lovable.dev/',
   },
   {
     name: 'Bolt',
     idealFor: 'Protótipos completos na nuvem',
+    projectTypes: 'Aplicativos com várias abas, formulários e testes rápidos antes de publicar.',
+    accessNote: 'Plano gratuito no navegador',
     description:
-      'Roda todo o ambiente do projeto direto na aba do navegador, facilitando experimentar ideias novas e publicar um link de teste em minutos.',
+      'Roda todo o ambiente do projeto direto na aba do navegador, facilitando experimentar fluxos completos e gerar links de prévia.',
     url: 'https://bolt.new/',
   },
   {
     name: 'Cursor',
-    idealFor: 'Quem quer dar o próximo passo no computador',
+    idealFor: 'Evoluir projetos maiores no computador',
+    projectTypes: 'Sistemas com vários arquivos, integrações personalizadas e projetos que já cresceram.',
+    accessNote: 'Editor instalável (versão gratuita limitada)',
     description:
-      'Um editor de arquivos com IA integrada que ajuda a revisar, editar e entender projetos maiores quando você já se sentir confortável.',
+      'Faz mais sentido depois dos primeiros testes online, quando você quiser controlar cada pasta e arquivo diretamente no computador.',
     url: 'https://www.cursor.com/',
-  },
-];
-
-export const FIRST_APP_CHECKLIST: ChecklistItem[] = [
-  {
-    id: 'idea',
-    label: 'Anotei uma ideia pequena que cabe em uma tela',
-    hint: 'Ex.: lista de compras, sorteador de nomes ou controlador de hábitos.',
-  },
-  {
-    id: 'tool',
-    label: 'Escolhi uma ferramenta online para começar',
-    hint: 'Google AI Studio, Lovable ou Bolt já funcionam sem instalação.',
-  },
-  {
-    id: 'prompt',
-    label: 'Escrevi meu primeiro prompt com contexto, visual e funções',
-    hint: 'Use os modelos prontos da aba Dicas & Prompts se quiser economizar tempo.',
-  },
-  {
-    id: 'test',
-    label: 'Testei cada botão e corrigi pelo menos um detalhe',
-    hint: 'Se aparecer algum aviso em vermelho, copie e peça ajuda para a IA.',
-  },
-  {
-    id: 'deploy',
-    label: 'Publiquei um link ou salvei uma cópia de segurança',
-    hint: 'Compartilhe com alguém de confiança para receber a primeira impressão.',
   },
 ];

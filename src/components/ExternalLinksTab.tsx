@@ -12,7 +12,7 @@ export function ExternalLinksTab() {
           Trilha Externa para Ir Além
         </h1>
         <p className="mt-3 text-base leading-[1.7] text-slate-600 dark:text-slate-300 max-w-[66ch]">
-          Quando quiser entender melhor como a web e os aplicativos funcionam por trás da conversa com a IA, comece por um desses materiais gratuitos. Todos os links abrem em uma nova aba.
+          Quando quiser entender melhor como a web e os aplicativos funcionam por trás da conversa com a IA, comece por um desses materiais gratuitos.
         </p>
       </section>
 

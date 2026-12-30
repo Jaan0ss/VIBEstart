@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
+import { motion } from 'framer-motion';
 import {
   Check,
   CheckCircle2,
@@ -165,7 +166,7 @@ export function TipsAndPromptsTab() {
           <div
             role="group"
             aria-label="Filtrar prompts por situação"
-            className="flex flex-wrap items-center gap-1 p-1 rounded-lg bg-slate-200/70 dark:bg-slate-800 self-start lg:self-auto"
+            className="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-200/70 dark:bg-slate-800 self-start lg:self-auto"
           >
             {(['Todas', ...PROMPT_CATEGORIES] as const).map((category) => {
               const isActive = activeCategory === category;
@@ -174,13 +175,20 @@ export function TipsAndPromptsTab() {
                   key={category}
                   type="button"
                   onClick={() => setActiveCategory(category)}
-                  className={`px-3 py-1.5 text-xs font-medium rounded-md transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                  className={`relative px-3 py-1.5 text-xs font-medium rounded-lg transition-colors duration-150 whitespace-nowrap shrink-0 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                     isActive
-                      ? 'bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-50 shadow-sm'
+                      ? 'text-slate-900 dark:text-slate-50'
                       : 'text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-slate-50'
                   }`}
                 >
-                  {category}
+                  {isActive && (
+                    <motion.span
+                      layoutId="prompt-cat-pill"
+                      transition={{ type: 'spring', stiffness: 420, damping: 34 }}
+                      className="absolute inset-0 rounded-lg bg-white dark:bg-slate-900 shadow-sm"
+                    />
+                  )}
+                  <span className="relative z-10">{category}</span>
                 </button>
               );
             })}
