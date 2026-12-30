@@ -1,0 +1,6 @@
+{
+  "name": "Vibestart",
+  "description": "Guia interativo em português para iniciantes aprenderem Vibe Coding com explicações simples, termos clicáveis, prompts prontos e dicionário descomplicado.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
